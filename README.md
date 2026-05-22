@@ -1,138 +1,91 @@
-# 🚀 Agent Orchestrator
+## Agent-orchestrator
+A modular AI agent that uses LLM reasoning to select and execute tools dynamically in real time — demonstrating tool-calling, structured JSON outputs, and autonomous agent orchestration.
+Built with Groq for fast LLM inference.
 
-### 🧠 LLM-Powered AI Agent with Dynamic Tool Calling
-
-> A modular AI agent that intelligently selects and executes tools in real time using LLM reasoning and structured outputs.
-
----
-
-## ✨ Overview
-
-**Agent Orchestrator** is a lightweight AI agent system that demonstrates how modern LLMs can:
-
-* Understand user intent
-* Decide which tool to use
-* Execute actions dynamically
-* Return structured responses
-
-This project showcases the core idea behind **autonomous AI agents** used in real-world systems.
-
----
-
-## ⚡ Features
-
-* 🧠 **LLM-driven decision making**
-* 🛠️ **Dynamic tool selection & execution**
-* 📦 **Structured JSON outputs**
-* 🔁 **Retry mechanism for robustness**
-* 🧩 **Modular & extensible design**
-* 💻 **Simple CLI interface**
-
----
-
-## 🏗️ Architecture
-
-```text
+## What This Does
+Most AI demos just call an LLM and print the response. This project goes a step further: the LLM decides which tool to use, executes it, and returns a structured result — the same core loop behind systems like AutoGPT, LangChain agents, and OpenAI function calling.
 User Input → LLM Agent → Tool Selection → Tool Execution → Structured Output
-```
 
----
+## Features
 
-## 📂 Project Structure
+LLM-driven intent understanding and tool selection
+Dynamic tool dispatch at runtime
+Structured JSON outputs for every response
+Retry mechanism for robustness on transient failures
+Modular design — add new tools in tools.py without touching agent logic
+Simple CLI interface
 
-```text
-agent.py   → Core agent logic (LLM + decision making)
-tools.py   → Tool implementations (calculator, weather)
-utils.py   → Retry mechanism
-main.py    → CLI interface
-```
 
----
+## Project Structure
+agent-orchestrator/
+├── agent.py      # Core agent logic — LLM calls + tool decision making
+├── tools.py      # Tool implementations (calculator, weather)
+├── utils.py      # Retry mechanism and helpers
+├── main.py       # CLI entry point
+├── .env.example
+└── requirements.txt
 
-## ▶️ Getting Started
+## Setup
+1. Clone the repository
+bashgit clone https://github.com/lipikaparida-web/agent-orchestrator.git
+cd agent-orchestrator
+2. Create a virtual environment
+bashpython -m venv venv
+source venv/bin/activate        # macOS / Linux
+venv\Scripts\activate           # Windows
+3. Install dependencies
+bashpip install -r requirements.txt
+4. Add your API key
+bashcp .env.example .env
+Edit .env:
+envGROQ_API_KEY=your_groq_api_key_here
+Get a free key at console.groq.com.
+5. Run the agent
+bashpython main.py
 
-### 1️⃣ Install dependencies
+## Example Interactions
+Calculator tool
+> Input:  2 + 3 * 10
+  Output: 32
+Weather tool
+> Input:  weather in Chennai
+  Output:
+  {
+    "city": "Chennai",
+    "temperature": "30°C",
+    "condition": "Sunny"
+  }
 
-```bash
-pip install -r requirements.txt
-```
+## How It Works
 
-### 2️⃣ Set your API key
+User enters a natural language query via CLI
+The LLM analyzes the intent and selects the appropriate tool
+The agent calls that tool with extracted parameters
+The result is returned as structured JSON
+If the call fails, the retry mechanism in utils.py re-attempts before surfacing an error
 
-Create a `.env` file:
+The agent loop in agent.py keeps the LLM reasoning and tool execution cleanly separated — the LLM never directly executes anything, it only decides.
 
-```env
-GROQ_API_KEY=your_api_key_here
-```
+Available Tools
+ToolTriggerDescriptioncalculatorMath expressionsEvaluates arithmetic safelyweather"weather in [city]"Returns mock weather for any city
+Adding a new tool takes ~10 lines in tools.py — no changes needed elsewhere.
 
-### 3️⃣ Run the agent
+## Roadmap
 
-```bash
-python main.py
-```
+ Web search tool
+ File / document reader tool
+ Conversational memory across turns
+ Multi-step chain-of-thought execution
+ Deploy as a REST API
 
----
 
-## 💡 Example Usage
+## Tech Stack
 
-### 🔢 Calculator
+Python 3.10+
+Groq API — fast LLM inference (LLaMA 3 / Mixtral)
+python-dotenv — credential management
 
-```text
-Input: 2+3*10
-Output: 32
-```
 
-### 🌦️ Weather
+## Author
 
-```text
-Input: weather chennai
-Output:
-{
-  "city": "Chennai",
-  "temperature": "30°C",
-  "condition": "Sunny"
-}
-```
-
----
-
-## 🧠 How It Works
-
-1. User enters a query
-2. LLM analyzes intent
-3. Agent selects the appropriate tool
-4. Tool executes the request
-5. Output is returned in structured JSON
-
----
-
-## 🔮 Future Improvements
-
-* 🌐 Add web search tool
-* 🧾 Add file/document reader
-* 🧠 Add conversational memory
-* 🔗 Multi-step reasoning (chain-of-thought execution)
-* 🌍 Deploy as API / web app
-
----
-
-## 🎯 Why This Project Matters
-
-This project demonstrates key concepts used in:
-
-* AI agents (AutoGPT, LangChain, etc.)
-* Tool-augmented LLMs
-* Real-world AI systems
-
----
-
-## 👩‍💻 Author
-
-**Lipika Parida**
-Aspiring AI Engineer | Building intelligent systems 🚀
-
----
-
-## ⭐ If you like this project
-
-Give it a star ⭐ and feel free to fork it!
+**Lipika Parida** — [GitHub](https://github.com/lipikaparida-web) · [LinkedIn](https://www.linkedin.com/in/lipikaparida3/)
